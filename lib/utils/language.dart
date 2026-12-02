@@ -30,11 +30,16 @@ class Language extends Translations {
           "searchTs": "Search your transactions",
           "typeToSearch": "Type to search transactions...",
           "noResult": "No result",
+          "delete": "Delete",
+          "deleteSuccessMsg": "Transaction Deleted",
+          "deleteDescription": "Do you want to delete this transaction?",
 
           // --- Add / Edit Transaction ---
           "addTransactionTitle": "Add Transaction",
           "updateTransaction": "Update Transaction",
           "amountLabel": "Amount",
+          "amountHintUSD": "\$0.0",
+          "amountHintKHR": "៛0.0",
           "transactionType": "Transaction Type",
           "incomeLabel": "Income",
           "expenseLabel": "Expense",
@@ -47,6 +52,11 @@ class Language extends Translations {
           "paymentMethodHint": "Cash / Card / Bank / ...",
           "saveBtn": "Save",
           "updateBtn": "Update",
+          "amountNotNull": "Amount can't be null!",
+          "amountIsNotNum": "Please input number of amount!",
+          "itemNameNotNull": "Please input item name!",
+          "paymentMethodNotNull": "Please input payment method!",
+          "invalidAmount": "Please input valid amount!",
 
           // --- Transaction Detail ---
           "txType": "Type",
@@ -140,6 +150,12 @@ class Language extends Translations {
           "loggedOutMessage": "You have been signed out successfully.",
           "loggingOut": "Logging out...",
           "cancel": "Cancel",
+
+          // --- Snack Bar ---
+          'success': 'Success',
+          'error': 'Error',
+          'warning': 'Warning',
+          'info': 'Information',
         },
         "km": {
           // --- Login ---
@@ -168,11 +184,16 @@ class Language extends Translations {
           "searchTs": "ស្វែងរកប្រតិបត្តិការ",
           "typeToSearch": "សរសេរដើម្បីស្វែងរក...",
           "noResult": "មិនមានលទ្ធផល",
+          "delete": "លុប",
+          "deleteSuccessMsg": "បានលុបប្រតិបត្តិការ",
+          "deleteDescription": "តើអ្នកចង់លុបប្រតិបត្តិការមែនទេ?",
 
           // --- Add / Edit Transaction ---
           "addTransactionTitle": "បន្ថែមប្រតិបត្តិការ",
           "updateTransaction": "កែប្រែប្រតិបត្តិការ",
           "amountLabel": "ចំនួនទឹកប្រាក់",
+          "amountHintUSD": "\$០.០",
+          "amountHintKHR": "៛០.០",
           "transactionType": "ប្រភេទប្រតិបត្តិការ",
           "incomeLabel": "ចំណូល",
           "expenseLabel": "ចំណាយ",
@@ -185,6 +206,11 @@ class Language extends Translations {
           "paymentMethodHint": "សាច់ប្រាក់ / កាត / ធនាគារ / ...",
           "saveBtn": "រក្សាទុក",
           "updateBtn": "កែប្រែ",
+          "amountNotNull": "សូមបញ្ជូលចំនួនទឹកប្រាក់!",
+          "amountIsNotNum": "សូមបញ្ជូលចំនួនជាលេខ!",
+          "itemNameNotNull": "សូមបញ្ជូលឈ្មោះទំនិញ!",
+          "paymentMethodNotNull": "សូមបញ្ជូលវិធីបង់ប្រាក់!",
+          "invalidAmount": "សូមបញ្ជូលចំនួនដែលត្រឹមត្រូវ!",
 
           // --- Transaction Detail ---
           "txType": "ប្រភេទ",
@@ -278,6 +304,12 @@ class Language extends Translations {
           "loggedOutMessage": "អ្នកបានចាកចេញដោយជោគជ័យ។",
           "loggingOut": "កំពុងចាកចេញ...",
           "cancel": "បោះបង់",
+
+          // --- Snack Bar ---
+          'success': 'ជោគជ័យ',
+          'error': 'កំហុស',
+          'warning': 'ការព្រមាន',
+          'info': 'ព័ត៌មាន',
         }
       };
 }

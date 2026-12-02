@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:money_planning_app/controllers/dash_board_controller.dart';
 import 'package:money_planning_app/controllers/settings_controller/settings_controller.dart';
 import 'package:money_planning_app/models/transaction_item_model.dart';
 import 'package:money_planning_app/services/api_service.dart';
@@ -9,6 +10,7 @@ import 'package:money_planning_app/utils/currency_converter.dart';
 class TransactionTabController extends GetxController {
   final _api = ApiService();
   final _realtime = RealtimeService();
+  final dashboardController = Get.find<DashboardController>();
 
   final isLoading = false.obs;
   final error = ''.obs;

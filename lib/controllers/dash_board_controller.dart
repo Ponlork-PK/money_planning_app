@@ -5,6 +5,7 @@ import 'package:money_planning_app/models/dash_board_model.dart';
 import 'package:money_planning_app/models/transaction_item_model.dart';
 import 'package:money_planning_app/services/realtime_service.dart';
 import 'package:money_planning_app/utils/currency_converter.dart';
+import 'package:money_planning_app/widgets/snack_bar.dart';
 import '../services/api_service.dart';
 
 class DashboardController extends GetxController {
@@ -55,6 +56,20 @@ class DashboardController extends GetxController {
       Get.snackbar('Error', e.toString());
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  /// Delete transaction by id
+  void onDeleteTransaction(String? id) async {
+    try {
+      if (id == null) return debugPrint("Missing Transaction's ID!");
+      final isDeleteSuccess = await _api.deleteTransaction(id);
+      if (isDeleteSuccess) {
+        SnackBar.success('deleteSuccessMsg'.tr);
+      }
+    } catch (e) {
+      debugPrint("Error: $e");
+      SnackBar.error('$e');
     }
   }
 

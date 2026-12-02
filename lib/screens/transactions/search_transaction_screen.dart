@@ -98,6 +98,7 @@ class SearchTransactionScreen extends StatelessWidget {
               );
             },
             child: ItemListWidget(
+              isSlidable: false,
               icons: tx.type == 'expense' ? Icons.payment : Icons.attach_money,
               itemName: name,
               price: price,

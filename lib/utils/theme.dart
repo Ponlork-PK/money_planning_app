@@ -3,15 +3,16 @@ import 'package:money_planning_app/utils/base_colors.dart';
 
 /// App theme
 class AppTheme {
-
   /// LIGHT THEME
   static ThemeData get light {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: BaseColors.primary,
       brightness: Brightness.light,
-      primary: BaseColors.primary,
-      secondary: BaseColors.income,
-      error: BaseColors.expense,
+      onPrimary: BaseColors.primary,
+      surface: BaseColors.black,
+      onSurface: BaseColors.lightGrey,
+      secondary: BaseColors.lightBlack,
+      onSecondary: BaseColors.white,
     );
 
     final base = ThemeData(
@@ -29,20 +30,19 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         backgroundColor: BaseColors.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: BaseColors.white,
         centerTitle: true,
         titleTextStyle: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.bold,
-          color: BaseColors.appBarTitle
-        ),
-        iconTheme: IconThemeData(color: Colors.white),
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: BaseColors.appBarTitle),
+        iconTheme: IconThemeData(color: BaseColors.white),
       ),
 
       // ===== Bottom Navigation =====
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
+        backgroundColor: BaseColors.lightBottomNavBg,
         selectedItemColor: BaseColors.primary,
         unselectedItemColor: BaseColors.textSecondary,
         selectedLabelStyle: TextStyle(
@@ -58,12 +58,12 @@ class AppTheme {
 
       // ===== Cards =====
       cardTheme: CardThemeData(
-        color: BaseColors.card,
+        color: BaseColors.lightGrey,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: BaseColors.itemIconBg, width: 1),
+          side: BorderSide.none,
         ),
       ),
 
@@ -71,7 +71,7 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: BaseColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: BaseColors.onPrimaryButton,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(
@@ -87,7 +87,7 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: BaseColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: BaseColors.onPrimaryButton,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
@@ -112,34 +112,34 @@ class AppTheme {
       // ===== Text fields =====
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Colors.white,
+        fillColor: BaseColors.white,
         contentPadding:
-        const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: BaseColors.itemIconBg, width: 1),
+          borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: BaseColors.itemIconBg, width: 1),
+          borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: BaseColors.primary, width: 1.4),
+          borderSide: BorderSide.none,
         ),
         hintStyle: const TextStyle(
-          color: BaseColors.textSecondary,
+          color: BaseColors.grey,
           fontSize: 14,
         ),
         labelStyle: const TextStyle(
-          color: BaseColors.textSecondary,
+          color: BaseColors.grey,
           fontSize: 14,
         ),
       ),
 
       // ===== Chips =====
       chipTheme: ChipThemeData(
-        backgroundColor: Colors.white,
+        backgroundColor: BaseColors.lightChipBg,
         selectedColor: BaseColors.primary,
         disabledColor: BaseColors.itemIconBg,
         labelStyle: const TextStyle(
@@ -148,7 +148,7 @@ class AppTheme {
           fontWeight: FontWeight.w500,
         ),
         secondaryLabelStyle: const TextStyle(
-          color: Colors.white,
+          color: BaseColors.onSelectedChip,
           fontSize: 13,
           fontWeight: FontWeight.w600,
         ),
@@ -167,18 +167,21 @@ class AppTheme {
           color: BaseColors.textPrimary,
         ),
         titleLarge: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-          color: BaseColors.textPrimary,
+          fontSize: 24,
+          fontWeight: FontWeight.bold,
+          color: BaseColors.black,
         ),
         titleMedium: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: BaseColors.textPrimary,
+          fontSize: 20,
+          color: BaseColors.black,
         ),
-        bodyLarge: const TextStyle(fontSize: 22),
-        bodyMedium: const TextStyle(fontSize: 18, color: BaseColors.textPrimary),
-        bodySmall: const TextStyle(fontSize: 16, color: BaseColors.textSecondary),
+        titleSmall: const TextStyle(
+          fontSize: 18,
+          color: BaseColors.black,
+        ),
+        bodyLarge: const TextStyle(fontSize: 16, color: BaseColors.black),
+        bodyMedium: const TextStyle(fontSize: 14, color: BaseColors.black),
+        bodySmall: const TextStyle(fontSize: 12, color: BaseColors.black),
       ),
 
       dividerColor: BaseColors.divider,
@@ -191,9 +194,11 @@ class AppTheme {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: BaseColors.primary,
       brightness: Brightness.dark,
-      primary: BaseColors.primary,
-      secondary: BaseColors.income,
-      error: BaseColors.expense,
+      onPrimary: BaseColors.primary,
+      surface: BaseColors.white,
+      onSurface: BaseColors.lightBlack,
+      secondary: BaseColors.lightGrey,
+      onSecondary: BaseColors.black,
     );
 
     final base = ThemeData(
@@ -205,21 +210,19 @@ class AppTheme {
 
     return base.copyWith(
       primaryColor: BaseColors.primary,
-
       appBarTheme: const AppBarTheme(
         elevation: 0,
         scrolledUnderElevation: 0,
         backgroundColor: BaseColors.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: BaseColors.white,
         centerTitle: true,
         titleTextStyle: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          color: Colors.white,
+          color: BaseColors.white,
         ),
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: IconThemeData(color: BaseColors.white),
       ),
-
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         type: BottomNavigationBarType.fixed,
         backgroundColor: BaseColors.darkCard,
@@ -235,22 +238,19 @@ class AppTheme {
         ),
         showUnselectedLabels: true,
       ),
-
       cardTheme: CardThemeData(
-        color: BaseColors.darkCard,
+        color: BaseColors.lightBlack,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          side:
-          const BorderSide(color: BaseColors.darkCardBorder, width: 1),
+          side: BorderSide.none,
         ),
       ),
-
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: BaseColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: BaseColors.onPrimaryButton,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(
@@ -262,11 +262,10 @@ class AppTheme {
           ),
         ),
       ),
-
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: BaseColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: BaseColors.onPrimaryButton,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
@@ -277,7 +276,6 @@ class AppTheme {
           ),
         ),
       ),
-
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: BaseColors.primaryLight,
@@ -287,37 +285,32 @@ class AppTheme {
           ),
         ),
       ),
-
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: BaseColors.darkCard,
+        fillColor: BaseColors.black,
         contentPadding:
-        const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide:
-          const BorderSide(color: BaseColors.darkCardBorder, width: 1),
+          borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide:
-          const BorderSide(color: BaseColors.darkCardBorder, width: 1),
+          borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide:
-          const BorderSide(color: BaseColors.primary, width: 1.4),
+          borderSide: BorderSide.none,
         ),
         hintStyle: const TextStyle(
-          color: BaseColors.darkTextSecondary,
+          color: BaseColors.grey,
           fontSize: 14,
         ),
         labelStyle: const TextStyle(
-          color: BaseColors.darkTextSecondary,
+          color: BaseColors.grey,
           fontSize: 14,
         ),
       ),
-
       chipTheme: ChipThemeData(
         backgroundColor: BaseColors.darkCard,
         selectedColor: BaseColors.primary,
@@ -328,7 +321,7 @@ class AppTheme {
           fontWeight: FontWeight.w500,
         ),
         secondaryLabelStyle: const TextStyle(
-          color: Colors.white,
+          color: BaseColors.onSelectedChip,
           fontSize: 13,
           fontWeight: FontWeight.w600,
         ),
@@ -338,7 +331,6 @@ class AppTheme {
           side: const BorderSide(color: BaseColors.darkCardBorder),
         ),
       ),
-
       textTheme: base.textTheme.copyWith(
         displaySmall: const TextStyle(
           fontSize: 28,
@@ -346,26 +338,31 @@ class AppTheme {
           color: BaseColors.darkTextPrimary,
         ),
         titleLarge: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-          color: BaseColors.darkTextPrimary,
+          fontSize: 24,
+          fontWeight: FontWeight.bold,
+          color: BaseColors.white,
         ),
         titleMedium: const TextStyle(
+          fontSize: 20,
+          color: BaseColors.white,
+        ),
+        titleSmall: const TextStyle(
+          fontSize: 18,
+          color: BaseColors.white,
+        ),
+        bodyLarge: const TextStyle(
           fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: BaseColors.darkTextPrimary,
+          color: BaseColors.white,
         ),
         bodyMedium: const TextStyle(
           fontSize: 14,
-          fontWeight: FontWeight.w500,
-          color: BaseColors.darkTextPrimary,
+          color: BaseColors.white,
         ),
         bodySmall: const TextStyle(
           fontSize: 12,
-          color: BaseColors.darkTextSecondary,
+          color: BaseColors.white,
         ),
       ),
-
       dividerColor: BaseColors.darkDivider,
       iconTheme: const IconThemeData(color: BaseColors.darkTextPrimary),
     );
