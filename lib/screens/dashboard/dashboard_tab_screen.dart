@@ -7,6 +7,7 @@ import 'package:money_planning_app/utils/currency_converter.dart';
 import 'package:money_planning_app/utils/routes_name.dart';
 import 'package:money_planning_app/widgets/app_page_layout.dart';
 import 'package:money_planning_app/widgets/base_button.dart';
+import 'package:money_planning_app/widgets/base_dialog.dart';
 import 'package:money_planning_app/widgets/item_list_widget.dart';
 import 'package:money_planning_app/widgets/summary_card_widget.dart';
 
@@ -112,13 +113,24 @@ class DashboardTabScreen extends StatelessWidget {
                               }
                             },
                             child: ItemListWidget(
-                              icons: Icons.shopping_cart_outlined,
-                              itemName: tx.itemName ?? 'Income',
-                              price: price,
-                              color: tx.type == 'expense'
-                                  ? BaseColors.expense
-                                  : BaseColors.income,
-                            ),
+                                icons: Icons.shopping_cart_outlined,
+                                itemName: tx.itemName ?? 'Income',
+                                price: price,
+                                color: tx.type == 'expense'
+                                    ? BaseColors.expense
+                                    : BaseColors.income,
+                                onDelete: (context) => BaseDialog().showDialog(
+                                      context: context,
+                                      barrierDismissible: false,
+                                      title: '',
+                                      description: 'deleteDescription'.tr,
+                                      confirmTxt: 'yes'.tr,
+                                      onPressedConfirm: () {
+                                        controller.onDeleteTransaction(
+                                            tx.id?.trim() ?? '');
+                                        Get.back();
+                                      },
+                                    )),
                           );
                         }).toList(),
                       );

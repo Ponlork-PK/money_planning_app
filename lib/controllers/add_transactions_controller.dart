@@ -173,6 +173,16 @@ class AddTransactionsController extends GetxController {
       // Show circle progress indicator
       BaseDialog().showCilcleProgress();
 
+      final oldTransaction = TransactionItemModel(
+          id: editingId,
+          type: selectedTransactionType.value.toString(),
+          amount: double.tryParse(amountCtrl.text.trim()) ?? 0.0,
+          currencyCode: selectedCurrency.value,
+          transactedAt: selectedDate.value!,
+          note: purposeCtrl.text,
+          itemName: itemNameCtrl.text,
+          paymentMethodName: paymentMethodCtrl.text);
+
       final tx = TransactionItemModel(
         id: isEdit.value ? editingId : null,
         type: isExpense ? 'expense' : 'income', // Use small letter
@@ -185,6 +195,13 @@ class AddTransactionsController extends GetxController {
       );
 
       if (isEdit.value) {
+        if (hasTransactionChanged(oldTransaction, tx)) {
+          // Close indicator
+          Get.back();
+          // Back
+          Get.back();
+          return;
+        }
         await _api.updateTransaction(tx);
       } else {
         await _api.createTransaction(tx);
@@ -200,6 +217,18 @@ class AddTransactionsController extends GetxController {
     } finally {
       isSaving.value = false;
     }
+  }
+
+  // Make sure there is something changed
+  bool hasTransactionChanged(
+      TransactionItemModel oldTx, TransactionItemModel newTx) {
+    return oldTx.type != newTx.type ||
+        oldTx.amount != newTx.amount ||
+        oldTx.currencyCode != newTx.currencyCode ||
+        oldTx.transactedAt != newTx.transactedAt ||
+        oldTx.itemName != newTx.itemName ||
+        oldTx.note != newTx.note ||
+        oldTx.paymentMethodName != newTx.paymentMethodName;
   }
 
   @override

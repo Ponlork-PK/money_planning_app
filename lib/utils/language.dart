@@ -30,6 +30,9 @@ class Language extends Translations {
           "searchTs": "Search your transactions",
           "typeToSearch": "Type to search transactions...",
           "noResult": "No result",
+          "delete": "Delete",
+          "deleteSuccessMsg": "Transaction Deleted",
+          "deleteDescription": "Do you want to delete this transaction?",
 
           // --- Add / Edit Transaction ---
           "addTransactionTitle": "Add Transaction",
@@ -147,6 +150,12 @@ class Language extends Translations {
           "loggedOutMessage": "You have been signed out successfully.",
           "loggingOut": "Logging out...",
           "cancel": "Cancel",
+
+          // --- Snack Bar ---
+          'success': 'Success',
+          'error': 'Error',
+          'warning': 'Warning',
+          'info': 'Information',
         },
         "km": {
           // --- Login ---
@@ -175,6 +184,9 @@ class Language extends Translations {
           "searchTs": "ស្វែងរកប្រតិបត្តិការ",
           "typeToSearch": "សរសេរដើម្បីស្វែងរក...",
           "noResult": "មិនមានលទ្ធផល",
+          "delete": "លុប",
+          "deleteSuccessMsg": "បានលុបប្រតិបត្តិការ",
+          "deleteDescription": "តើអ្នកចង់លុបប្រតិបត្តិការមែនទេ?",
 
           // --- Add / Edit Transaction ---
           "addTransactionTitle": "បន្ថែមប្រតិបត្តិការ",
@@ -292,6 +304,12 @@ class Language extends Translations {
           "loggedOutMessage": "អ្នកបានចាកចេញដោយជោគជ័យ។",
           "loggingOut": "កំពុងចាកចេញ...",
           "cancel": "បោះបង់",
+
+          // --- Snack Bar ---
+          'success': 'ជោគជ័យ',
+          'error': 'កំហុស',
+          'warning': 'ការព្រមាន',
+          'info': 'ព័ត៌មាន',
         }
       };
 }

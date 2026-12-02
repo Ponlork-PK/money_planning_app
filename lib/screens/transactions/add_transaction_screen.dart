@@ -101,68 +101,72 @@ class AddTransactionScreen extends StatelessWidget {
                                 .bodyMedium!
                                 .copyWith(fontWeight: FontWeight.bold),
                           ),
-                          LayoutBuilder(
-                            builder: (context, c) {
-                              final half = c.maxWidth / 2;
+                          IgnorePointer(
+                            ignoring: controller.isEdit.value,
+                            child: LayoutBuilder(
+                              builder: (context, c) {
+                                final half = c.maxWidth / 2;
 
-                              return Obx(() {
-                                final sel =
-                                    controller.selectedTransactionType.value;
+                                return Obx(() {
+                                  final sel =
+                                      controller.selectedTransactionType.value;
 
-                                Widget seg({
-                                  required String text,
-                                  required Color color,
-                                  required bool selected,
-                                }) {
-                                  return Container(
-                                    width: half,
-                                    height: 40,
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      color: selected
-                                          ? color
-                                          : color.withAlpha(120),
-                                    ),
-                                    child: Text(
-                                      text,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium!
-                                          .copyWith(
-                                              color: BaseColors.appBarTitle),
+                                  Widget seg({
+                                    required String text,
+                                    required Color color,
+                                    required bool selected,
+                                  }) {
+                                    return Container(
+                                      width: half,
+                                      height: 40,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        color: selected
+                                            ? color
+                                            : color.withAlpha(120),
+                                      ),
+                                      child: Text(
+                                        text,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium!
+                                            .copyWith(
+                                                color: BaseColors.appBarTitle),
+                                      ),
+                                    );
+                                  }
+
+                                  return ClipRRect(
+                                    borderRadius: BorderRadius.circular(
+                                        16), // ✅ outer radius
+                                    child:
+                                        CupertinoSlidingSegmentedControl<int>(
+                                      groupValue: sel,
+                                      padding: EdgeInsets.zero,
+                                      backgroundColor: Colors
+                                          .transparent, // ✅ remove default bg
+                                      thumbColor: Colors
+                                          .transparent, // ✅ remove sliding thumb
+                                      children: {
+                                        0: seg(
+                                          text: 'incomeLabel'.tr,
+                                          color: Colors.green,
+                                          selected: sel == 0,
+                                        ),
+                                        1: seg(
+                                          text: 'expenseLabel'.tr,
+                                          color: Colors.red,
+                                          selected: sel == 1,
+                                        ),
+                                      },
+                                      onValueChanged: (v) {
+                                        if (v != null) controller.setIndex(v);
+                                      },
                                     ),
                                   );
-                                }
-
-                                return ClipRRect(
-                                  borderRadius: BorderRadius.circular(
-                                      16), // ✅ outer radius
-                                  child: CupertinoSlidingSegmentedControl<int>(
-                                    groupValue: sel,
-                                    padding: EdgeInsets.zero,
-                                    backgroundColor: Colors
-                                        .transparent, // ✅ remove default bg
-                                    thumbColor: Colors
-                                        .transparent, // ✅ remove sliding thumb
-                                    children: {
-                                      0: seg(
-                                        text: 'incomeLabel'.tr,
-                                        color: Colors.green,
-                                        selected: sel == 0,
-                                      ),
-                                      1: seg(
-                                        text: 'expenseLabel'.tr,
-                                        color: Colors.red,
-                                        selected: sel == 1,
-                                      ),
-                                    },
-                                    onValueChanged: (v) {
-                                      if (v != null) controller.setIndex(v);
-                                    },
-                                  ),
-                                );
-                              });
-                            },
+                                });
+                              },
+                            ),
                           ),
                         ],
                       ),

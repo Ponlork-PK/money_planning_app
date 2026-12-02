@@ -10,10 +10,12 @@ class BaseDialog {
     String? confirmTxt,
     String? cancelTxt,
     Color? backgroundColor,
+    bool barrierDismissible = true,
     void Function()? onPressedConfirm,
     void Function()? onPressedCancel,
   }) {
     Get.dialog(
+      barrierDismissible: barrierDismissible,
       AlertDialog(
         backgroundColor:
             backgroundColor ?? Theme.of(context).colorScheme.onSurface,

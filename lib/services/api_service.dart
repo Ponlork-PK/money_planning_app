@@ -40,8 +40,6 @@ class ApiService {
   Session? get session => auth.currentSession;
   User? get user => auth.currentUser;
 
-
-
   // --------------- fetch dashboard totals ---------------
   String get uid {
     final u = client.auth.currentUser;
@@ -70,10 +68,11 @@ class ApiService {
   /// Recent transactions list
   Future<List<TransactionItemModel>> fetchAllTransactions() async {
     final data = await client
-          .from('transactions')
-          .select('id,type,amount,currency_code,transacted_at,item_name,categories(name)')
-          .order('transacted_at', ascending: false) // ✅ newest first
-          .order('created_at', ascending: false);    // ✅ tie-breaker if same date
+        .from('transactions')
+        .select(
+            'id,type,amount,currency_code,transacted_at,item_name,categories(name)')
+        .order('transacted_at', ascending: false) // ✅ newest first
+        .order('created_at', ascending: false); // ✅ tie-breaker if same date
 
     return (data as List)
         .map((e) => TransactionItemModel.fromMap(e as Map<String, dynamic>))
@@ -93,7 +92,8 @@ class ApiService {
 
     final data = await client
         .from('transactions')
-        .select('id,type,amount,currency_code,transacted_at,item_name,categories(name)')
+        .select(
+            'id,type,amount,currency_code,transacted_at,item_name,categories(name)')
         .eq('user_id', uid)
         .gte('transacted_at', startUtc)
         .lt('transacted_at', endUtc)
@@ -115,7 +115,8 @@ class ApiService {
 
     var query = client
         .from('transactions')
-        .select('id,user_id,type,amount,currency_code,transacted_at,item_name,note,payment_method_id,payment_methods(name)')
+        .select(
+            'id,user_id,type,amount,currency_code,transacted_at,item_name,note,payment_method_id,payment_methods(name)')
         .eq('user_id', uid);
 
     // ✅ name search (item_name OR note)
@@ -137,7 +138,6 @@ class ApiService {
         .map((e) => TransactionItemModel.fromMap(e as Map<String, dynamic>))
         .toList();
   }
-
 
   // ---------- payment method resolver ----------
   Future<int?> _findPaymentMethodIdByName(String name) async {
@@ -176,7 +176,8 @@ class ApiService {
   }
 
   // ---------- CRUD ----------
-  Future<TransactionItemModel> createTransaction(TransactionItemModel tx) async {
+  Future<TransactionItemModel> createTransaction(
+      TransactionItemModel tx) async {
     final uid = client.auth.currentUser?.id;
     if (uid == null) throw Exception('Not logged in');
 
@@ -185,13 +186,15 @@ class ApiService {
     final data = await client
         .from('transactions')
         .insert(tx.toCreateMap(userId: uid, resolvedPaymentMethodId: pmId))
-        .select('id,user_id,type,amount,currency_code,transacted_at,item_name,note,payment_method_id,payment_methods(name)')
+        .select(
+            'id,user_id,type,amount,currency_code,transacted_at,item_name,note,payment_method_id,payment_methods(name)')
         .single();
 
     return TransactionItemModel.fromMap(data);
   }
 
-  Future<TransactionItemModel> updateTransaction(TransactionItemModel tx) async {
+  Future<TransactionItemModel> updateTransaction(
+      TransactionItemModel tx) async {
     final uid = client.auth.currentUser?.id;
     if (uid == null) throw Exception('Not logged in');
     if (tx.id == null) throw Exception('Transaction id is required for update');
@@ -203,7 +206,8 @@ class ApiService {
         .update(tx.toUpdateMap(resolvedPaymentMethodId: pmId))
         .eq('user_id', uid)
         .eq('id', tx.id!)
-        .select('id,user_id,type,amount,currency_code,transacted_at,item_name,note,payment_method_id,payment_methods(name)')
+        .select(
+            'id,user_id,type,amount,currency_code,transacted_at,item_name,note,payment_method_id,payment_methods(name)')
         .single();
 
     return TransactionItemModel.fromMap(data);
@@ -215,7 +219,8 @@ class ApiService {
 
     final data = await client
         .from('transactions')
-        .select('id,user_id,type,amount,currency_code,transacted_at,item_name,note,payment_method_id,payment_methods(name)')
+        .select(
+            'id,user_id,type,amount,currency_code,transacted_at,item_name,note,payment_method_id,payment_methods(name)')
         .eq('user_id', uid)
         .eq('id', id)
         .single();
@@ -223,17 +228,24 @@ class ApiService {
     return TransactionItemModel.fromMap(data);
   }
 
-  Future<void> deleteTransaction(int id) async {
-    final uid = client.auth.currentUser?.id;
-    if (uid == null) throw Exception('Not logged in');
+  Future<bool> deleteTransaction(String id) async {
+    try {
+      final uid = client.auth.currentUser?.id;
+      if (uid == null) return false;
 
-    await client
-        .from('transactions')
-        .delete()
-        .eq('user_id', uid)
-        .eq('id', id);
+      final response = await client
+          .from('transactions')
+          .delete()
+          .eq('user_id', uid)
+          .eq('id', id)
+          .select();
+
+      return response.isNotEmpty;
+    } catch (err) {
+      debugPrint("Delete Transaction: $err");
+      return false;
+    }
   }
-
 
   // ---------------------------
   // Categories
@@ -252,7 +264,6 @@ class ApiService {
       return [];
     }
   }
-
 
   // ---------------------------
   // Report: Transactions in period (join category + payment method)
@@ -303,8 +314,6 @@ class ApiService {
     return rows.map(TransactionItemModel.fromMap).toList();
   }
 
-
-
   // =====================
   // LOANS API
   // =====================
@@ -312,7 +321,8 @@ class ApiService {
   Future<List<Loan>> fetchLoans() async {
     final rowsRaw = await client
         .from('loans')
-        .select('id,user_id,lender_type,lender_name,original_amount,interest_rate,term_months,start_date,end_date,currency_code,status,created_at,purpose')
+        .select(
+            'id,user_id,lender_type,lender_name,original_amount,interest_rate,term_months,start_date,end_date,currency_code,status,created_at,purpose')
         .eq('user_id', uid)
         .order('created_at', ascending: false);
 
@@ -339,7 +349,8 @@ class ApiService {
     final row = await client
         .from('loans')
         .insert(loan.toCreateMap(userId: uid))
-        .select('id,user_id,lender_type,lender_name,original_amount,interest_rate,term_months,start_date,end_date,currency_code,status,created_at')
+        .select(
+            'id,user_id,lender_type,lender_name,original_amount,interest_rate,term_months,start_date,end_date,currency_code,status,created_at')
         .single();
 
     return Loan.fromMap(Map<String, dynamic>.from(row));
@@ -380,7 +391,6 @@ class ApiService {
         .eq('user_id', uid);
   }
 
-
   Future<void> updateLoan({
     required String loanId,
     required Loan loan,
@@ -396,17 +406,13 @@ class ApiService {
           'interest_rate': loan.interestRate,
           'term_months': loan.termMonths,
           'start_date': DateTime(
-              loan.startDate.year, 
-              loan.startDate.month, 
-              loan.startDate.day
-            ).toIso8601String(),
+                  loan.startDate.year, loan.startDate.month, loan.startDate.day)
+              .toIso8601String(),
           'end_date': loan.endDate == null
               ? null
-              : DateTime(
-                    loan.endDate!.year, 
-                    loan.endDate!.month, 
-                    loan.endDate!.day
-                ).toIso8601String(),
+              : DateTime(loan.endDate!.year, loan.endDate!.month,
+                      loan.endDate!.day)
+                  .toIso8601String(),
           'currency_code': loan.currencyCode.toUpperCase(),
           'purpose': loan.purpose
         })
@@ -417,9 +423,8 @@ class ApiService {
   // ✅ Supabase: Delete all payments for loan
   Future<void> deleteAllPayments({required String loanId}) async {
     await client
-        .from('loan_payments')  // Your payments table name
+        .from('loan_payments') // Your payments table name
         .delete()
         .eq('loan_id', loanId);
   }
-
 }
