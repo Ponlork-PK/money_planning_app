@@ -49,7 +49,7 @@ class ItemListWidget extends StatelessWidget {
             CircleAvatar(
                 radius: 26,
                 backgroundColor: Theme.of(context).colorScheme.onSurface,
-                child: Icon(icons, size: 32, color: BaseColors.iconColor)),
+                child: Icon(icons, size: 32, color: BaseColors.primary)),
             Expanded(
               child: Text(
                 itemName,
